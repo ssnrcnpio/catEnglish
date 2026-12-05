@@ -376,6 +376,336 @@ g9:[['我們班已經和當地一間動物照護中心合作兩年了。','在�
 };
 READING_ZH.daily=READING_ZH.g5;
 
+// Original supplementary curriculum. Existing question and lesson IDs remain stable.
+// These are practice bands, not a claim of alignment with a publisher's textbook.
+(()=>{
+ const extraUnits={g1:[],g2:[],g3:[],g4:[],g5:[],g6:[]};
+ const row=(word,zh,phrase,pzh,en,translation,gap,gzh,wrong)=>({word,zh,phrase,pzh,en,translation,gap,gzh,wrong});
+ const add=(bank,name,grammar,note,items)=>extraUnits[bank].push({name,grammar,note,items});
+ const noun=(w,z,m,type='identity')=>{
+  const article=/^[aeiou]/i.test(w)?'an':'a',p=article+' '+w,pz='一'+m+z;
+  if(type==='my')return row(w,z,'my '+w,'我的'+z,'This is my '+w+'.','這是我的'+z+'。','my','我的',['I','me']);
+  if(type==='have')return row(w,z,p,pz,'I have '+p+'.','我有'+pz+'。','have','有',['has','having']);
+  return row(w,z,p,pz,'It is '+p+'.','它是'+pz+'。','is','是',['am','are']);
+ };
+ const ability=(w,z)=>row(w,z,'can '+w,'會'+z,'I can '+w+'.','我會'+z+'。','can','會',['is','my']);
+ const like=(w,z)=>row(w,z,'like '+w,'喜歡'+z,'I like '+w+'.','我喜歡'+z+'。','like','喜歡',['likes','liking']);
+ const color=(w,z)=>row(w,z,'a '+w+' ball','一顆'+z+'的球','It is a '+w+' ball.','它是一顆'+z+'的球。','is','是',['am','are']);
+ const count=(w,z,nounEn,nounZh)=>row(w,z,w+' '+nounEn,z+nounZh,'I see '+w+' '+nounEn+'.','我看見'+z+nounZh+'。','see','看見',['sees','seeing']);
+ const custom=(...args)=>row(...args);
+
+ add('g1','動物好朋友','a / an 與 It is','a / an 放在單數可數名詞前；It is 用來介紹一個事物。',[
+  noun('dog','狗','隻'),noun('bird','鳥','隻'),noun('fish','魚','條')]);
+ add('g1','我的文具','my 所有格','my 放在名詞前面，表示「我的」。',[
+  noun('pen','筆','枝','my'),noun('pencil','鉛筆','枝','my'),noun('ruler','尺','把','my')]);
+ add('g1','水果點心','a / an 水果','apple 和 orange 的開頭是母音，前面使用 an；banana 前面使用 a。',[
+  noun('apple','蘋果','顆'),noun('orange','柳橙','顆'),noun('banana','香蕉','根')]);
+ add('g1','一二三數一數','one 與複數名詞','one 後面用單數；two、three 後面用複數名詞。',[
+  count('one','一','cat','隻貓'),count('two','兩','cats','隻貓'),count('three','三','balls','顆球')]);
+ add('g1','玩具時間','This is my','This is my 後面接名詞，可以介紹自己的物品。',[
+  noun('doll','娃娃','個','my'),noun('kite','風箏','個','my'),noun('car','汽車','輛','my')]);
+ add('g1','認識身體','身體名詞與 my','用 my hand、my ear、my head 說出自己的身體部位。',[
+  noun('hand','手','隻','my'),noun('ear','耳朵','隻','my'),noun('head','頭','個','my')]);
+ add('g1','繽紛小球','顏色形容詞','顏色放在名詞前面；a blue ball 表示「一顆藍色的球」。',[
+  color('blue','藍色'),color('yellow','黃色'),color('green','綠色')]);
+
+ add('g2','介紹我的家人','This is my 家人','用 This is my 介紹自己的家人。',[
+  noun('father','爸爸','位','my'),noun('brother','兄弟','位','my'),noun('sister','姊妹','位','my')]);
+ add('g2','身體小偵探','my 與身體部位','my 後面接名詞，不使用 I 或 me 代替。',[
+  noun('eye','眼睛','隻','my'),noun('ear','耳朵','隻','my'),noun('hand','手','隻','my')]);
+ add('g2','我會做什麼','can + 原形動詞','can 後面接原形動詞，表示能力。',[
+  ability('run','跑步'),ability('swim','游泳'),ability('sing','唱歌')]);
+ add('g2','跟著指令動一動','Please 祈使句','Please 後面接原形動詞，讓指令更有禮貌。',[
+  custom('sit','坐','sit down','坐下','Please sit down.','請坐下。','Please','請',['Is','Am']),
+  custom('stand','站','stand up','站起來','Please stand up.','請站起來。','Please','請',['Is','Am']),
+  custom('clap','拍','clap your hands','拍拍你的手','Please clap your hands.','請拍拍你的手。','Please','請',['Is','Am'])]);
+ add('g2','今天的心情','I am + 形容詞','描述自己的感受時，可以用 I am very 加上形容詞。',[
+  ...[['happy','開心'],['sad','難過'],['hungry','餓']].map(([w,z])=>row(w,z,'very '+w,'非常'+z,'I am very '+w+'.','我非常'+z+'。','I','我',['My','Me']))]);
+ add('g2','是誰的東西','his / her / our','his、her、our 放在名詞前，分別表示他的、她的、我們的。',[
+  custom('his','他的','his book','他的書','This is his book.','這是他的書。','his','他的',['he','him']),
+  custom('her','她的','her pencil','她的鉛筆','This is her pencil.','這是她的鉛筆。','her','她的',['she','hers']),
+  custom('our','我們的','our classroom','我們的教室','This is our classroom.','這是我們的教室。','our','我們的',['we','us'])]);
+ add('g2','家裡的物品','a 與物品名詞','用 It is a 介紹家中的一件物品。',[
+  noun('table','桌子','張'),noun('chair','椅子','張'),noun('window','窗戶','扇')]);
+
+ add('g3','文具準備好了','I have 所有句','I have 後面接物品，表示自己擁有什麼。',[
+  noun('notebook','筆記本','本','have'),noun('crayon','蠟筆','枝','have'),noun('marker','彩色筆','枝','have')]);
+ add('g3','教室裡的數量','數字與複數名詞','four、five、eight 後面接複數名詞。',[
+  count('four','四','pencils','枝鉛筆'),count('five','五','books','本書'),count('eight','八','markers','枝彩色筆')]);
+ add('g3','水果喜好','like 與複數名詞','泛指喜歡某類可數水果時，常用 like 加複數名詞。',[
+  like('pears','梨子'),like('grapes','葡萄'),like('lemons','檸檬')]);
+ add('g3','我的小收藏','have 與名詞複數','數量大於一時，一般可數名詞要加 s。',[
+  custom('cats','貓（複數）','two cats','兩隻貓','I have two cats.','我有兩隻貓。','cats','貓',['cat','a cat']),
+  custom('dogs','狗（複數）','three dogs','三隻狗','I have three dogs.','我有三隻狗。','dogs','狗',['dog','a dog']),
+  custom('balls','球（複數）','four balls','四顆球','I have four balls.','我有四顆球。','balls','球',['ball','a ball'])]);
+ add('g3','認識校園人物','am / is 與身分','I 搭配 am；He 和 She 搭配 is。',[
+  custom('friend','朋友','a friend','一位朋友','He is a friend.','他是一位朋友。','is','是',['am','are']),
+  custom('student','學生','a student','一位學生','I am a student.','我是一位學生。','am','是',['is','are']),
+  custom('teacher','老師','a teacher','一位老師','She is my teacher.','她是我的老師。','is','是',['am','are'])]);
+ add('g3','喜歡的點心','I like 食物','I like 後面接食物；eggs 和 cookies 是複數名詞。',[
+  like('juice','果汁'),like('eggs','蛋'),like('cookies','餅乾')]);
+ add('g3','鉛筆在哪裡','in / on / under','in 表示在裡面，on 表示在上面，under 表示在下面。',[
+  custom('in','在裡面','in the bag','在書包裡','My pen is in the bag.','我的筆在書包裡。','My','我的',['I','Me']),
+  custom('on','在上面','on the desk','在書桌上','My pen is on the desk.','我的筆在書桌上。','My','我的',['I','Me']),
+  custom('under','在下面','under the chair','在椅子下面','My pen is under the chair.','我的筆在椅子下面。','My','我的',['I','Me'])]);
+
+ add('g4','天氣觀察員','天氣形容詞與 is','It is a 加上形容詞和 day，可以描述今天的天氣。',[
+  ...[['cold','寒冷'],['hot','炎熱'],['windy','多風']].map(([w,z])=>row(w,z+'的','a '+w+' day',z+'的一天','It is a '+w+' day.','今天是'+z+'的一天。','is','是',['am','are']))]);
+ add('g4','穿戴出門','put on 與 your','put on 表示穿戴的動作；your 放在衣物名詞前。',[
+  ...[['hat','帽子','戴上'],['coat','外套','穿上'],['dress','洋裝','穿上']].map(([w,z,v])=>row(w,z,'put on your '+w,v+'你的'+z,'Please put on your '+w+'.','請'+v+'你的'+z+'。','your','你的',['you','yours']))]);
+ add('g4','找找目的地','Where is 地點','詢問一個地方在哪裡時，用 Where is 加地點。',[
+  ...[['park','公園'],['supermarket','超級市場'],['zoo','動物園']].map(([w,z])=>row(w,z,'the '+w,z,'Where is the '+w+'?',z+'在哪裡？','Where','哪裡',['Who','How']))]);
+ add('g4','現在幾點','整點與 at','說現在幾點用 It is；說在幾點用 at。',[
+  ...[['one','一'],['two','兩'],['four','四']].map(([w,z])=>row(w,z,'at '+w+" o'clock",'在'+z+'點','It is '+w+" o'clock.",'現在是'+z+'點。','is','是',['am','are']))]);
+ add('g4','他正在做什麼','現在進行式','He is 加上 V-ing，表示他正在進行的動作。',[
+  custom('reading','閱讀中','reading a book','閱讀一本書','He is reading a book.','他正在閱讀一本書。','is reading','正在閱讀',['is read','is reads']),
+  custom('writing','書寫中','writing a letter','寫一封信','He is writing a letter.','他正在寫一封信。','is writing','正在寫',['is write','is writes']),
+  custom('playing','玩耍中','playing a game','玩一個遊戲','He is playing a game.','他正在玩一個遊戲。','is playing','正在玩',['is play','is plays'])]);
+ add('g4','問路小幫手','turn 與 go 的指令','turn left / right 表示左轉或右轉；go straight 表示直走。',[
+  custom('left','左邊','turn left','左轉','Please turn left.','請左轉。','Please','請',['Is','Am']),
+  custom('right','右邊','turn right','右轉','Please turn right.','請右轉。','Please','請',['Is','Am']),
+  custom('straight','直直地','go straight','直走','Please go straight.','請直走。','Please','請',['Is','Am'])]);
+ add('g4','一共有多少','How many 問數量','How many 後面接複數可數名詞，詢問數量。',[
+  ...[['apples','蘋果','three','三顆','幾顆'],['books','書','five','五本','幾本'],['birds','鳥','four','四隻','幾隻']].map(([w,z,n,nz,qz])=>row(w,z,n+' '+w,nz+z,'How many '+w+' are there?','有'+qz+z+'？','How many',qz,['How much','How old']))]);
+
+ add('g5','職業探索','be 動詞與職業','My uncle 是單數主詞，搭配 is；職業前面常用 a / an。',[
+  ...[['farmer','農夫','a'],['pilot','飛行員','a'],['police officer','警察','a']].map(([w,z,a])=>row(w,z,a+' '+w,'一位'+z,'My uncle is '+a+' '+w+'.','我的叔叔是一位'+z+'。','is','是',['am','are']))]);
+ add('g5','上學交通工具','by + 交通工具','by 後面接交通工具，表示搭乘方式，通常不加 a 或 the。',[
+  ...[['metro','捷運'],['taxi','計程車'],['scooter','機車']].map(([w,z])=>row(w,z,'by '+w,'搭'+z,'I go to school by '+w+'.','我搭'+z+'上學。','by','搭',['on','at']))]);
+ add('g5','早晨好習慣','現在簡單式與 every','用現在簡單式描述每天的習慣；I 後面用原形動詞。',[
+  custom('wash','洗','wash my hands','洗手','I wash my hands every morning.','我每天早上洗手。','wash','洗',['washes','washing']),
+  custom('brush','刷','brush my teeth','刷牙','I brush my teeth every morning.','我每天早上刷牙。','brush','刷',['brushes','brushing']),
+  custom('pack','打包','pack my bag','整理書包','I pack my bag every morning.','我每天早上整理書包。','pack','整理',['packs','packing'])]);
+ add('g5','最喜歡的課','主詞與 favorite subject','科目當主詞時搭配 is；favorite 表示最喜歡的。',[
+  ...[['math','數學'],['science','自然科學'],['art','美術']].map(([w,z])=>row(w,z,(w==='art'?'an ':'a ')+w+' class','一堂'+z+'課',w[0].toUpperCase()+w.slice(1)+' is my favorite subject.',z+'是我最喜歡的科目。','is','是',['am','are']))]);
+ add('g5','每週課表','on + 星期','星期前面使用介系詞 on；星期名稱的第一個字母要大寫。',[
+  ...[['Tuesday','星期二'],['Wednesday','星期三'],['Friday','星期五']].map(([w,z])=>row(w,z,'on '+w,'在'+z,'I have English class on '+w+'.','我在'+z+'有英文課。','on','在',['in','at']))]);
+ add('g5','今天不舒服','have 描述身體不適','I have a headache / fever / stomachache 可以描述身體不適。',[
+  ...[['headache','頭痛'],['fever','發燒'],['stomachache','肚子痛']].map(([w,z])=>row(w,z,'have a '+w,z,'I have a '+w+' today.','我今天'+z+'。','I','我',['My','Me']))]);
+ add('g5','禮貌點餐','would like 與量詞','I would like 表示禮貌地想要；a bowl of 表示一碗。',[
+  ...[['soup','湯'],['noodles','麵'],['rice','飯']].map(([w,z])=>row(w,z,'a bowl of '+w,'一碗'+z,'I would like a bowl of '+w+'.','我想要一碗'+z+'。','would like','想要',['would likes','would liking']))]);
+
+ add('g6','週末戶外活動','will + 原形動詞','will 後面接原形動詞，表示將來；go camping 表示去露營。',[
+  ...[['camping','露營'],['hiking','健行'],['fishing','釣魚']].map(([w,z])=>row(w,z,'go '+w,'去'+z,'We will go '+w+' this weekend.','我們這個週末將會去'+z+'。','will','將會',['was','were']))]);
+ add('g6','我的夢想職業','want to be','want to be 後面接身分；engineer 的開頭是母音，前面用 an。',[
+  ...[['engineer','工程師','an'],['vet','獸醫','a'],['writer','作家','a']].map(([w,z,a])=>row(w,z,'be '+a+' '+w,'成為一位'+z,'I want to be '+a+' '+w+'.','我想成為一位'+z+'。','want','想',['wants','wanting']))]);
+ add('g6','邀請朋友出門','Let us + 原形動詞','Let us 後面用原形動詞，表示「讓我們一起……」。',[
+  ...[['beach','海灘'],['zoo','動物園'],['library','圖書館']].map(([w,z])=>row(w,z,'go to the '+w,'去'+z,'Let us go to the '+w+'.','讓我們一起去'+z+'。','us','我們',['we','our']))]);
+ add('g6','幫忙做家事','help 與原形動詞','I help my family 後面可接原形動詞，表示幫家人做事。',[
+  custom('dishes','碗盤','wash the dishes','洗碗盤','I help my family wash the dishes.','我幫家人洗碗盤。','help','幫',['helps','helping']),
+  custom('floor','地板','clean the floor','清潔地板','I help my family clean the floor.','我幫家人清潔地板。','help','幫',['helps','helping']),
+  custom('plants','植物','water the plants','澆植物','I help my family water the plants.','我幫家人澆植物。','help','幫',['helps','helping'])]);
+ add('g6','數量與疑問','some / any / many','肯定句常用 some，疑問句常用 any；How many 後面接可數複數名詞。',[
+  custom('some','一些','some milk','一些牛奶','There is some milk.','有一些牛奶。','is','有',['are','am']),
+  custom('any','任何；一些','any cups','任何杯子','Are there any cups?','有任何杯子嗎？','Are','有',['Is','Am']),
+  custom('many','許多','many books','許多書','How many books are there?','有幾本書？','How many','幾本',['How much','How old'])]);
+ add('g6','昨天做了什麼','規則動詞過去式','昨天發生的事用過去式；規則動詞常在字尾加 ed。',[
+  custom('played','玩過；打過','played basketball','打了籃球','I played basketball yesterday.','我昨天打了籃球。','played','打了',['play','plays']),
+  custom('visited','拜訪過','visited my grandma','拜訪了我的奶奶','I visited my grandma yesterday.','我昨天拜訪了我的奶奶。','visited','拜訪了',['visit','visits']),
+  custom('watched','看過','watched a movie','看了一部電影','I watched a movie yesterday.','我昨天看了一部電影。','watched','看了',['watch','watches'])]);
+ add('g6','禮貌請求協助','Can you + 原形動詞','Can you 用來提出請求，後面接原形動詞；again、slowly 可修飾動作。',[
+  custom('help','幫助','help me','幫助我','Can you help me?','你可以幫助我嗎？','Can','可以',['Is','Am']),
+  custom('again','再一次','say it again','再說一次','Can you say it again?','你可以再說一次嗎？','Can','可以',['Is','Am']),
+  custom('slowly','慢慢地','speak slowly','慢慢說','Can you speak slowly?','你可以慢慢說嗎？','Can','可以',['Is','Am'])]);
+
+ // Each new unit contributes three word → phrase → sentence ladders and 3 cloze items.
+ for(const [id,units] of Object.entries(extraUnits)){
+  const bank=GRADE_BANKS.find(b=>b.id===id);
+  for(const [ui,u] of units.entries()){
+   const li=bank.lessons.length,lessonId=id+'-extra-'+ui;
+   const groups=u.items.map(r=>({name:r.zh,note:u.note,items:[[r.zh,r.word],[r.pzh,r.phrase],[r.translation,r.en]]}));
+   bank.grammar.push(u.grammar);
+   bank.lessons.push({id:lessonId,scene:bank.scene,name:u.grammar,en:bank.label+' · '+u.name,caption:u.name,description:u.note,groups});
+   const questions=groups.flatMap((g,gi)=>g.items.map(([zh,en],si)=>({id:lessonId+'-'+gi+'-'+si,lesson:li,group:gi,step:si,zh,en,note:u.note})));
+   bank.questions.push(...questions);ALL_QUESTIONS.push(...questions);
+   for(const r of u.items){
+    const ei=r.en.indexOf(r.gap),zi=r.translation.indexOf(r.gzh);
+    if(ei<0||zi<0)throw Error('Missing cloze gap: '+r.en);
+    CLOZE_DATA[id].push([r.en.slice(0,ei),r.gap,r.en.slice(ei+r.gap.length),r.translation.slice(0,zi),r.gzh,r.translation.slice(zi+r.gzh.length),r.wrong]);
+   }
+  }
+ }
+
+ // Sets of four related words produce three similar Chinese choices per listening item.
+ // POS metadata also provides word explanations for typing and fill-in sentences.
+ const vocabulary={
+  g1:[
+   ['名詞','rabbit|兔子 elephant|大象 lion|獅子 tiger|老虎'],
+   ['名詞','pencil|鉛筆 ruler|尺 eraser|橡皮擦 bag|袋子'],
+   ['名詞','orange|柳橙 banana|香蕉 pear|梨子 grape|葡萄'],
+   ['名詞','doll|娃娃 kite|風箏 car|汽車 robot|機器人'],
+   ['名詞','hand|手 ear|耳朵 head|頭 foot|腳'],
+   ['數詞','one|一 two|二 three|三 four|四'],
+   ['名詞','chair|椅子 table|桌子 desk|書桌 door|門'],
+   ['名詞','milk|牛奶 water|水 juice|果汁 tea|茶'],
+   ['形容詞','big|大的 small|小的 long|長的 short|短的']
+  ],
+  g2:[
+   ['名詞','ear|耳朵 head|頭 arm|手臂 leg|腿'],
+   ['動詞','swim|游泳 sing|唱歌 dance|跳舞 stand|站立'],
+   ['動詞','clap|拍手 read|閱讀 write|寫字 draw|畫畫'],
+   ['形容詞','happy|開心的 sad|難過的 hungry|餓的 thirsty|渴的'],
+   ['形容詞','hot|熱的 cold|冷的 tired|疲累的 sleepy|想睡的'],
+   ['名詞','table|桌子 chair|椅子 window|窗戶 bed|床'],
+   ['名詞','grandma|奶奶 grandpa|爺爺 baby|嬰兒 family|家人'],
+   ['名詞','classroom|教室 playground|操場 bathroom|浴室 garden|花園'],
+   ['所有格','my|我的 your|你的 his|他的 her|她的']
+  ],
+  g3:[
+   ['名詞','notebook|筆記本 crayon|蠟筆 marker|彩色筆 glue|膠水'],
+   ['數詞','one|一 two|二 six|六 eight|八'],
+   ['名詞','pear|梨子 grape|葡萄 lemon|檸檬 peach|桃子'],
+   ['名詞','juice|果汁 eggs|蛋 cookies|餅乾 cake|蛋糕'],
+   ['名詞','teacher|老師 student|學生 friend|朋友 classmate|同學'],
+   ['介系詞','in|在裡面 on|在上面 under|在下面 behind|在後面'],
+   ['名詞','desk|書桌 chair|椅子 box|盒子 bag|袋子'],
+   ['名詞','cats|貓（複數） dogs|狗（複數） balls|球（複數） birds|鳥（複數）'],
+   ['動詞','see|看見 hear|聽見 open|打開 close|關閉']
+  ],
+  g4:[
+   ['形容詞','cold|寒冷的 hot|炎熱的 warm|溫暖的 cool|涼爽的'],
+   ['名詞','hat|帽子 coat|大衣 dress|洋裝 socks|襪子'],
+   ['名詞','park|公園 supermarket|超級市場 zoo|動物園 bank|銀行'],
+   ['副詞','left|向左 right|向右 straight|直直地 back|向後'],
+   ['動詞','reading|閱讀中 writing|書寫中 playing|玩耍中 drawing|畫畫中'],
+   ['名詞','morning|早上 afternoon|下午 evening|傍晚 night|夜晚'],
+   ['數詞','nine|九 ten|十 eleven|十一 twelve|十二'],
+   ['名詞','apples|蘋果（複數） oranges|柳橙（複數） bananas|香蕉（複數） pears|梨子（複數）'],
+   ['名詞','letter|信件 game|遊戲 map|地圖 clock|時鐘']
+  ],
+  g5:[
+   ['名詞','farmer|農夫 pilot|飛行員 officer|警員 dentist|牙醫'],
+   ['名詞','metro|捷運 taxi|計程車 scooter|機車 ferry|渡輪'],
+   ['動詞','wash|洗 brush|刷 pack|打包 carry|攜帶'],
+   ['名詞','math|數學 science|自然科學 art|美術 English|英文'],
+   ['名詞','Tuesday|星期二 Wednesday|星期三 Thursday|星期四 Friday|星期五'],
+   ['名詞','headache|頭痛 fever|發燒 stomachache|肚子痛 toothache|牙痛'],
+   ['名詞','soup|湯 noodles|麵 rice|飯 salad|沙拉'],
+   ['名詞','bowl|碗 plate|盤子 cup|杯子 spoon|湯匙'],
+   ['名詞','uncle|叔叔 aunt|阿姨 cousin|堂表兄弟姊妹 parents|父母']
+  ],
+  g6:[
+   ['名詞','camping|露營 hiking|健行 fishing|釣魚 swimming|游泳'],
+   ['名詞','engineer|工程師 vet|獸醫 writer|作家 artist|藝術家'],
+   ['名詞','beach|海灘 forest|森林 mountain|山 river|河流'],
+   ['名詞','dishes|碗盤 floor|地板 plants|植物 clothes|衣服'],
+   ['限定詞','some|一些 any|任何；一些 many|許多 few|很少的'],
+   ['動詞','played|玩過 watched|看過 visited|拜訪過 helped|幫助過'],
+   ['動詞','cleaned|清潔過 washed|洗過 cooked|煮過 opened|打開過'],
+   ['副詞','again|再一次 slowly|慢慢地 quickly|快速地 carefully|小心地'],
+   ['名詞','plan|計畫 dream|夢想 future|未來 goal|目標']
+  ]
+ };
+ for(const [id,sets]of Object.entries(vocabulary)){
+  const bank=GRADE_BANKS.find(b=>b.id===id),seen=new Set(bank.words.map(w=>w[1].toLowerCase()));
+  for(const [pos,text] of sets){
+   const words=text.split(' ').map(pair=>{const [en,zh]=pair.split('|');if(!WORDS[en.toLowerCase()])WORDS[en.toLowerCase()]=[pos,zh];return[zh,en];});
+   LISTENING_GROUPS[id].push(words);
+   for(const w of words)if(!seen.has(w[1].toLowerCase())){bank.words.push(w);seen.add(w[1].toLowerCase());}
+  }
+  // Words in the new practice ladders should also be available in survival mode.
+  for(const u of extraUnits[id])for(const r of u.items)if(!seen.has(r.word.toLowerCase())){bank.words.push([r.zh,r.word]);seen.add(r.word.toLowerCase());}
+ }
+
+ const definitions={
+  '名詞': 'dog|狗 bird|鳥 fish|魚 pen|筆 pencil|鉛筆 ruler|尺 apple|蘋果 orange|柳橙 banana|香蕉 doll|娃娃 kite|風箏 car|汽車 hand|手 ear|耳朵 head|頭 father|爸爸 brother|兄弟 sister|姊妹 eye|眼睛 classroom|教室 table|桌子 chair|椅子 window|窗戶 notebook|筆記本 crayon|蠟筆 marker|彩色筆 pencils|鉛筆（複數） books|書（複數） markers|彩色筆（複數） pears|梨子（複數） grapes|葡萄（複數） lemons|檸檬（複數） cats|貓（複數） dogs|狗（複數） balls|球（複數） friend|朋友 student|學生 teacher|老師 juice|果汁 eggs|蛋（複數） cookies|餅乾（複數） bag|書包 desk|書桌 day|一天 hat|帽子 coat|外套 dress|洋裝 park|公園 supermarket|超級市場 zoo|動物園 book|書 letter|信件 game|遊戲 apples|蘋果（複數） birds|鳥（複數） farmer|農夫 pilot|飛行員 police|警察 officer|警員 uncle|叔叔 metro|捷運 taxi|計程車 scooter|機車 hands|手（複數） teeth|牙齒（複數） math|數學 science|自然科學 art|美術 class|課 subject|科目 tuesday|星期二 wednesday|星期三 friday|星期五 headache|頭痛 fever|發燒 stomachache|肚子痛 bowl|碗 soup|湯 noodles|麵 rice|飯 weekend|週末 engineer|工程師 vet|獸醫 writer|作家 beach|海灘 library|圖書館 dishes|碗盤 family|家人 floor|地板 plants|植物 milk|牛奶 cups|杯子（複數） basketball|籃球 grandma|奶奶 movie|電影 oclock|整點',
+  '形容詞': 'blue|藍色的 yellow|黃色的 green|綠色的 happy|開心的 sad|難過的 hungry|餓的 cold|寒冷的 hot|炎熱的 windy|多風的 favorite|最喜歡的',
+  '代名詞': 'i|我 it|它 he|他 she|她 we|我們 you|你 me|我 us|我們',
+  '所有格': 'my|我的 your|你的 his|他的 her|她的 our|我們的',
+  '數詞': 'one|一 two|二 three|三 four|四 five|五 eight|八',
+  'be 動詞': 'am|是 is|是；在 are|是；在 be|是；成為',
+  '助動詞': 'can|能夠；可以 will|將會 would|用於禮貌請求',
+  '介系詞': 'in|在裡面 on|在上面；在某日 under|在下面 at|在某時間 by|搭乘；藉由 of|……的 to|到',
+  '副詞': 'down|向下 up|向上 very|非常 straight|直直地 there|在那裡 today|今天 yesterday|昨天 again|再一次 slowly|慢慢地',
+  '限定詞': 'this|這個 the|這個；那個 every|每個 some|一些 any|任何；一些 many|許多',
+  '冠詞': 'a|一個 an|一個',
+  '疑問副詞': 'where|哪裡 how|如何',
+  '禮貌用語': 'please|請',
+  '動名詞': 'camping|露營 hiking|健行 fishing|釣魚',
+  '動詞': 'sit|坐 stand|站 clap|拍 run|跑 swim|游泳 sing|唱歌 have|有 like|喜歡 see|看見 put|穿戴 turn|轉向 go|去 reading|閱讀中 writing|書寫中 playing|玩耍中 wash|洗 brush|刷 pack|整理 want|想要 help|幫助 clean|清潔 played|玩過 visited|拜訪過 watched|看過 say|說 speak|說話 let|讓'
+ };
+ for(const [pos,text]of Object.entries(definitions))for(const pair of text.split(' ')){const [en,zh]=pair.split('|');if(!WORDS[en]||WORDS[en][0]==='字詞')WORDS[en]=[pos,zh];}
+ // Preserve the noun meaning of water by selecting the verbal sense only in context.
+ const originalExplanation=explanationWord;
+ explanationWord=function(token,index,question){
+  const info=originalExplanation(token,index,question),keys=question.en.toLowerCase().split(' ').map(t=>t.replace(/[^a-z]/g,''));
+  if(info.key==='water'&&keys[index+1]==='the')return{...info,label:'動詞',meaning:'澆水',color:'verb'};
+  if(info.key==='to'&&['be','go','help','speak','say'].includes(keys[index+1]))return{...info,label:'不定詞標記',meaning:'接原形動詞',color:'infinitive'};
+  if(['left','right'].includes(info.key)&&keys[index-1]==='turn')return{...info,label:'副詞',meaning:info.key==='left'?'向左':'向右',color:'adverb'};
+  return info;
+ };
+})();
+
+// Original graded cat stories; translations stay paired sentence by sentence.
+(()=>{
+ const passages={
+  g1:[
+   ['A Little Blue Kite',[
+    ['I have a kite.','我有一個風箏。'],['My kite is blue.','我的風箏是藍色的。'],['I see a cat.','我看見一隻貓。'],['The cat is small.','那隻貓很小。']]],
+   ['Three Little Balls',[
+    ['This is my cat.','這是我的貓。'],['I have three balls.','我有三顆球。'],['One ball is red.','其中一顆球是紅色的。'],['The red ball is small.','那顆紅色的球很小。']]],
+   ['My School Bag',[
+    ['This is my bag.','這是我的書包。'],['I have a book.','我有一本書。'],['I have a pencil.','我有一枝鉛筆。'],['My bag is green.','我的書包是綠色的。']]],
+   ['A Cat and a Bird',[
+    ['It is a cat.','它是一隻貓。'],['It is a bird.','它是一隻鳥。'],['The cat is white.','那隻貓是白色的。'],['The bird is yellow.','那隻鳥是黃色的。']]]
+  ],
+  g2:[
+   ['We Can Move',[
+    ['I can run.','我會跑步。'],['My brother can swim.','我的兄弟會游泳。'],['My sister can sing.','我的姊妹會唱歌。'],['Our cat can jump.','我們的貓會跳。'],['We are very happy.','我們非常開心。']]],
+   ['A Sleepy Cat',[
+    ['This is my little cat.','這是我的小貓。'],['My cat is sleepy.','我的貓想睡了。'],['The bed is soft.','床很柔軟。'],['Please sit down.','請坐下。'],['Let the cat sleep.','讓貓睡覺吧。']]],
+   ['My Family at Home',[
+    ['This is my father.','這是我的爸爸。'],['He can cook.','他會煮飯。'],['This is my mother.','這是我的媽媽。'],['She can draw a cat.','她會畫貓。'],['I love my family.','我愛我的家人。']]],
+   ['A Happy Classroom',[
+    ['This is our classroom.','這是我們的教室。'],['My friend has a book.','我的朋友有一本書。'],['I have a pencil.','我有一枝鉛筆。'],['Please stand up.','請站起來。'],['We can sing a song.','我們會唱一首歌。']]]
+  ],
+  g3:[
+   ['The Missing Pencil',[
+    ['I have a yellow pencil.','我有一枝黃色的鉛筆。'],['It is not in my bag.','它不在我的書包裡。'],['I look under the desk.','我看向書桌下面。'],['My cat is under the chair.','我的貓在椅子下面。'],['The pencil is next to my cat.','鉛筆在我的貓旁邊。'],['I put it in my bag.','我把它放進書包。']]],
+   ['Fruit for Our Friends',[
+    ['We have a fruit party today.','我們今天有一場水果派對。'],['I have three apples.','我有三顆蘋果。'],['My friend has two pears.','我的朋友有兩顆梨子。'],['I like sweet grapes.','我喜歡甜甜的葡萄。'],['We wash the fruit.','我們清洗水果。'],['We share it with our friends.','我們和朋友一起分享水果。']]],
+   ['Five Books and a Cat',[
+    ['I have five books on my desk.','我的書桌上有五本書。'],['One book is about cats.','其中一本是關於貓的書。'],['My teacher likes this book.','我的老師喜歡這本書。'],['I read it with my friend.','我和朋友一起讀這本書。'],['My cat sits on the chair.','我的貓坐在椅子上。'],['We have a good time.','我們度過一段美好的時光。']]],
+   ['A Little Picnic',[
+    ['My family goes to the park.','我的家人去公園。'],['We have bread and eggs.','我們有麵包和蛋。'],['I like orange juice.','我喜歡柳橙汁。'],['My brother likes cookies.','我的兄弟喜歡餅乾。'],['A bird is in the tree.','一隻鳥在樹上。'],['We keep the park clean.','我們保持公園乾淨。']]]
+  ],
+  g4:[
+   ['A Rainy Afternoon',[
+    ['It is rainy this afternoon.','今天下午下雨。'],['I put on my yellow coat.','我穿上黃色外套。'],['My sister puts on her boots.','我的姊妹穿上靴子。'],['Our cat is sleeping on the chair.','我們的貓正在椅子上睡覺。'],['We stay at home and draw pictures.','我們留在家裡畫圖。'],['I draw a sunny park.','我畫了一座陽光普照的公園。'],['My sister draws a little cat.','我的姊妹畫了一隻小貓。']]],
+   ['Finding the Library',[
+    ['My friend wants to find the library.','我的朋友想找到圖書館。'],['We look at a map.','我們看著地圖。'],['The library is next to the park.','圖書館在公園旁邊。'],['We turn left at the bank.','我們在銀行左轉。'],['Then we go straight.','接著我們直走。'],['We see a blue door.','我們看到一扇藍色的門。'],['The library is open today.','圖書館今天有開。']]],
+   ['What Is Everyone Doing',[
+    ['It is four in the afternoon.','現在是下午四點。'],['My father is reading a book.','我的爸爸正在看書。'],['My mother is writing a letter.','我的媽媽正在寫信。'],['My brother is playing a game.','我的兄弟正在玩遊戲。'],['I am drawing our cat.','我正在畫我們的貓。'],['The cat is looking at a bird.','貓正在看一隻鳥。'],['We are having a quiet afternoon.','我們正度過一個安靜的下午。']]],
+   ['Counting at the Zoo',[
+    ['It is a warm day.','今天是溫暖的一天。'],['Our class visits the zoo.','我們班參觀動物園。'],['We see three big elephants.','我們看見三隻大象。'],['Four birds are in a tree.','四隻鳥在一棵樹上。'],['How many rabbits are there?','有幾隻兔子？'],['There are five rabbits.','有五隻兔子。'],['We take pictures and go home.','我們拍照後回家。']]]
+  ],
+  g5:[
+   ['A Busy School Morning',[
+    ['I get up at seven every morning.','我每天早上七點起床。'],['First, I brush my teeth and wash my face.','首先，我刷牙和洗臉。'],['My father makes breakfast for us.','我的爸爸為我們做早餐。'],['I eat bread and drink some milk.','我吃麵包並喝一些牛奶。'],['Then I pack my school bag.','接著我整理書包。'],['I go to school by bus.','我搭公車上學。'],['We have science class on Tuesday.','我們星期二有自然科學課。'],['Science is my favorite subject.','自然科學是我最喜歡的科目。']]],
+   ['Lunch at a Small Restaurant',[
+    ['My family visits a small restaurant.','我的家人去一家小餐廳。'],['A cat is sitting outside the door.','一隻貓正坐在門外。'],['The waiter gives us a menu.','服務生給我們一份菜單。'],['I would like a bowl of noodles.','我想要一碗麵。'],['My brother would like some rice.','我的兄弟想要一些飯。'],['My parents order soup and salad.','我的父母點了湯和沙拉。'],['We say thank you to the waiter.','我們向服務生道謝。'],['The food is warm and delicious.','食物熱呼呼的，而且很好吃。']]],
+   ['My Uncle the Farmer',[
+    ['My uncle is a farmer.','我的叔叔是一位農夫。'],['He lives near a small town.','他住在一個小鎮附近。'],['We visit his farm on Friday.','我們星期五去他的農場。'],['He shows us the fruit trees.','他帶我們看果樹。'],['We help him pick some oranges.','我們幫他採一些柳橙。'],['His cat follows us around the farm.','他的貓跟著我們在農場裡走。'],['We put the oranges in a basket.','我們把柳橙放進籃子。'],['My uncle gives us fresh juice.','我的叔叔給我們新鮮果汁。']]],
+   ['A Visit to the Vet',[
+    ['Our cat does not eat breakfast today.','我們的貓今天沒有吃早餐。'],['It sleeps under the table all morning.','牠整個早上都睡在桌子下面。'],['My mother takes it to the vet.','我的媽媽帶牠去看獸醫。'],['We go there by taxi.','我們搭計程車去那裡。'],['The vet checks our cat carefully.','獸醫仔細檢查我們的貓。'],['She asks us some questions.','她問了我們一些問題。'],['Our cat needs water and rest.','我們的貓需要水和休息。'],['We give it a quiet place at home.','我們在家裡給牠一個安靜的地方。']]]
+  ],
+  g6:[
+   ['A Plan for the Weekend',[
+    ['My family is making a plan for the weekend.','我的家人正在安排週末計畫。'],['We will go hiking near a river.','我們將會去河流附近健行。'],['My brother wants to take pictures of birds.','我的兄弟想拍鳥的照片。'],['I want to learn about different plants.','我想認識不同的植物。'],['We will bring water and some sandwiches.','我們會帶水和一些三明治。'],['Our cat will stay at home with Grandma.','我們的貓會和奶奶一起留在家。'],['We will check the weather before we leave.','我們出發前會查看天氣。'],['If it rains, we will visit the museum instead.','如果下雨，我們就改去參觀博物館。']]],
+   ['The Job I Want',[
+    ['I want to be a vet in the future.','我未來想當獸醫。'],['I like animals and want to help them.','我喜歡動物，也想幫助牠們。'],['Last week, I visited an animal hospital.','上週，我參觀了一家動物醫院。'],['A vet showed me how she checks a cat.','一位獸醫讓我看她如何檢查貓。'],['She was kind and spoke very slowly.','她很親切，而且說話很慢。'],['I asked her many questions about her work.','我問了她許多關於工作的問題。'],['She told me to study science and English.','她告訴我要學好自然科學和英文。'],['I will work hard to follow my dream.','我會努力追尋我的夢想。']]],
+   ['Helping at Home',[
+    ['Yesterday, my parents were busy all afternoon.','昨天，我的父母整個下午都很忙。'],['My brother and I decided to help at home.','我的兄弟和我決定幫忙做家事。'],['I washed the dishes after lunch.','我在午餐後洗碗盤。'],['My brother cleaned the floor in the living room.','我的兄弟清潔客廳的地板。'],['Then we watered the plants on the balcony.','接著我們為陽台上的植物澆水。'],['Our cat watched us from a sunny window.','我們的貓從一扇陽光照耀的窗邊看著我們。'],['When our parents came home, they smiled.','父母回家時，他們露出了微笑。'],['We learned that small jobs can make a difference.','我們學到小小的工作也能帶來改變。']]],
+   ['A Book for a Friend',[
+    ['My friend likes reading stories about animals.','我的朋友喜歡閱讀動物故事。'],['I found an interesting book at the library.','我在圖書館找到一本有趣的書。'],['It is about a cat that travels with a girl.','這本書是關於一隻和女孩一起旅行的貓。'],['They visit a beach, a forest, and a small town.','他們造訪海灘、森林和一個小鎮。'],['The girl learns to ask for help politely.','女孩學會有禮貌地請求幫忙。'],['She also learns to listen to other people.','她也學會聆聽別人說話。'],['I will tell my friend about the book tomorrow.','我明天會向朋友介紹這本書。'],['Maybe we can read it together after school.','也許我們可以在放學後一起讀這本書。']]]
+  ]
+ };
+ for(const [id,stories]of Object.entries(passages))for(const [title,pairs]of stories){
+  READINGS[id].push([title,pairs.map(p=>p[0])]);
+  READING_ZH[id].push(pairs.map(p=>p[1]));
+ }
+})();
+
 class TypingRun{
  constructor(text){this.text=text;this.value='';this.attempts=0;this.errors=0;this.elapsed=0;this.running=false;this.started=false;this.finished=false;this.lastTick=0;}
  start(now){if(this.finished)return;this.started=true;this.running=true;this.lastTick=now;}
@@ -480,7 +810,7 @@ function showView(nextView){if(view!==nextView&&(gameStatus==='running'||gameSta
 startLesson=function(i,restart=false){showView('practice');baseStartLesson(i,restart);};
 startReview=function(){showView('practice');baseStartReview();};
 function selectBank(id){if(gameStatus==='running'||gameStatus==='paused')endGame('interrupted');clearTimeout(autoTimer);if(window.speechSynthesis)window.speechSynthesis.cancel();const previous=selectedBank;state.positionsByBank[previous]=state.position;selectedBank=GRADE_BANKS.some(b=>b.id===id)?id:'daily';state.bank=selectedBank;const b=bankInfo();LESSONS=b?.lessons||ORIGINAL_LESSONS;QUESTIONS=b?.questions||ORIGINAL_QUESTIONS;state.position=state.positionsByBank[selectedBank]||{};state.positionsByBank[selectedBank]=state.position;$('gradeSelect').value=selectedBank;$('practiceCount').textContent=QUESTIONS.length+' 題';$('unitNavLabel').textContent=b?'選擇文法單元':'探索日常主題';$('gameBankLabel').textContent=bankLabel();$('gameWordCount').textContent=`${gameWords().length} 個單字／片語 · ${b?.focus||'生活常用英文'}`;renderBankSummary();renderVocabulary();historyVisible=10;game=null;gameStatus='idle';gameSaved=false;lastBoard='';$('blockLayer').innerHTML='';$('gameTime').textContent='0.0';$('gameCleared').textContent='0';setGameControls();setOverlay('你能撐過幾秒？','輸入任一中文方塊的英文，按 Enter 消除。<br>堆到頂端，這一場就結束。','開始挑戰');const currentView=view;baseStartLesson(-1);showView(currentView);renderHistory();save();}
-function renderBankSummary(){const b=bankInfo();if(!b){$('bankSummary').innerHTML='<div><strong>日常英文</strong><span>原有 6 個生活主題 · 54 題片語與句子</span></div><p>可切換到小一至國三，練習對應年級的文法與單字。</p>';return;}$('bankSummary').innerHTML=`<div><strong>${b.label} · ${escape(b.focus)}</strong><span>${b.questions.length} 題情境練習 · ${b.words.length} 個方塊單字</span></div><div class="grammar-chips">${b.grammar.map(t=>'<span>'+escape(t)+'</span>').join('')}</div><details class="curriculum-details"><summary>查看這個年級的單字與學習重點</summary><div class="curriculum-body"><p>文法由短語延伸到句子；方塊遊戲使用本年級單字，不混入其他年級。</p><div class="curriculum-words">${b.words.map(([zh,en])=>`<span>${escape(en)}<small>${escape(zh)}</small></span>`).join('')}</div><p class="curriculum-note">分級示範題庫，依難度編排，未對應特定出版社或學期。小一、小二為入門延伸；各校進度可不同。</p></div></details>`;}
+function renderBankSummary(){const b=bankInfo();if(!b){$('bankSummary').innerHTML='<div><strong>日常英文</strong><span>原有 6 個生活主題 · 54 題片語與句子</span></div><p>可切換到小一至國三，練習對應年級的文法與單字。</p>';return;}$('bankSummary').innerHTML=`<div><strong>${b.label} · ${escape(b.focus)}</strong><span>${b.lessons.length} 個文法單元 · ${b.questions.length} 題情境 · ${b.words.length} 個方塊單字 · ${LISTENING_GROUPS[b.id].flat().length} 題聽力 · ${CLOZE_DATA[b.id].length} 題填充 · ${READINGS[b.id].length} 篇閱讀</span></div><div class="grammar-chips">${b.grammar.map(t=>'<span>'+escape(t)+'</span>').join('')}</div><details class="curriculum-details"><summary>查看這個年級的單字與學習重點</summary><div class="curriculum-body"><p>文法由短語延伸到句子；方塊遊戲使用本年級單字，不混入其他年級。</p><div class="curriculum-words">${b.words.map(([zh,en])=>`<span>${escape(en)}<small>${escape(zh)}</small></span>`).join('')}</div><p class="curriculum-note">分級練習題庫，依難度編排，未對應特定出版社或學期。小一、小二為入門延伸；各校進度可不同。</p></div></details>`;}
 function setOverlay(title,text,button){$('gameOverlay').hidden=false;$('overlayTitle').textContent=title;$('overlayText').innerHTML=text;$('overlayAction').textContent=button;}
 function setGameControls(){const active=gameStatus==='running';$('gameInput').disabled=!active;$('gameSubmit').disabled=!active;$('gamePause').disabled=!['running','paused'].includes(gameStatus);$('gamePause').textContent=gameStatus==='paused'?'繼續':'暫停';$('gameEnd').disabled=!['running','paused'].includes(gameStatus);}
 function startGame(){if(gameStatus==='running'||gameStatus==='paused')return;game=new BlockEngine(gameWords());gameBank=selectedBank;gameStatus='running';gameSaved=false;lastBoard='';$('gameOverlay').hidden=true;$('gameInput').value='';$('gameFeedback').textContent='挑一塊看得懂的中文，打出它的英文吧！';$('gameFeedback').className='game-feedback';$('vocabularyList').hidden=true;$('vocabularyToggle').setAttribute('aria-expanded','false');setGameControls();lastFrame=performance.now();renderGame();gameFrameId=requestAnimationFrame(gameFrame);$('gameInput').focus({preventScroll:true});}
@@ -581,7 +911,7 @@ if(typeof MutationObserver!=='undefined'){
 }
 updateStickySummary();updateStickyPosition();
 
-const SITE_RELEASE={"version":"1.0.13","updatedAt":"2026-12-05T03:47:03.954Z","history":[{"version":"1.0.13","updatedAt":"2026-12-05T03:47:03.954Z","changes":["修正情境單字說明提前透露下一階段內容","聽力英文拼字改顯示於原答案字卡","全螢幕聽力與填充題的下一題按鈕固定在底部"]},{"version":"1.0.12","updatedAt":"2026-12-05T03:29:14.452Z","changes":["完成連續朗讀佇列測試，修正由閱讀切換至方塊模式後的語音播放"]},{"version":"1.0.11","updatedAt":"2026-12-05T03:27:14.553Z","changes":["填充題答對後以 0.75 倍速朗讀整句，並以詞性標籤與顏色標註每個英文單字","聽力答對後以大字顯示英文拼字；方塊拼對後朗讀該英文單字","閱讀每完成一句即慢速朗讀，並在右側顯示對應繁體中文翻譯","左側功能清單與上方模式頁籤加入 hover、邊線及位移效果"]},{"version":"1.0.10","updatedAt":"2026-12-05T03:13:51.889Z","changes":["情境、聽力、填充題改為固定出題順序，閱讀改為依篇章切換","新增題目與單元已完成標記、完成清單及閱讀篇章完成狀態；保留瀏覽器歷史紀錄"]},{"version":"1.0.9","updatedAt":"2026-12-05T01:34:05.706Z","changes":["情境、聽力、填充答對及閱讀打字完成時加入短暫噴彩帶動畫，支援全螢幕"]},{"version":"1.0.8","updatedAt":"2026-12-05T01:32:31.443Z","changes":["答對後直接在原答題位置顯示詞性、中文解釋與文法提示，移除下方重複說明區"]},{"version":"1.0.7","updatedAt":"2026-12-05T01:31:10.692Z","changes":["放大文法說明與單字中文解釋，依詞性使用不同配色並補齊詞性標示","一般與全螢幕畫面共用整站 A－／A＋字級控制，記憶瀏覽器偏好"]},{"version":"1.0.6","updatedAt":"2026-12-05T01:24:46.321Z","changes":["全螢幕隱藏重複統計區與多餘控制列，重要數據集中在頂端精簡列"]},{"version":"1.0.5","updatedAt":"2026-12-05T01:24:05.729Z","changes":["情境練習移除題目圖片，集中顯示中文題目與英文輸入格","全螢幕文字加大，加入可記憶的 A－／A＋字級調整","全螢幕摘要濃縮為精簡資訊列，減少上方占用空間"]},{"version":"1.0.4","updatedAt":"2026-12-05T01:19:23.970Z","changes":["移除情境練習答對後的「點單字可以看解釋」提示文字"]},{"version":"1.0.3","updatedAt":"2026-12-05T01:18:31.618Z","changes":["方塊答對時新增爆破碎片、光圈與喵！+1 浮字，支援全螢幕及減少動態效果偏好"]},{"version":"1.0.2","updatedAt":"2026-12-05T01:17:28.014Z","changes":["五種練習模式加入全螢幕、放大題目及 Esc 退出，隱藏上方與左右非必要資訊","改善英文朗讀結束後的鍵盤音效恢復"]},{"version":"1.0.1","updatedAt":"2026-12-05T01:14:24.861Z","changes":["情境練習加入逐字鍵盤敲擊音，並調整敲擊音的音量與音色"]},{"version":"1.0.0","updatedAt":"2026-12-05T01:13:44.614Z","changes":["加入五種分級練習、0.75 倍題目朗讀與置頂摘要","加入貓咪風格音效、音量與靜音控制","左下角顯示版本、台灣異動時間與更新紀錄"]}]};
+const SITE_RELEASE={"version":"1.0.14","updatedAt":"2026-12-05T03:59:51.319Z","history":[{"version":"1.0.14","updatedAt":"2026-12-05T03:59:51.319Z","changes":["擴充小一至小六：每級10個文法單元、72題情境、48題聽力、25題填充與6篇閱讀","保留原有題目順序與完成紀錄，補齊單字詞性及逐句中文翻譯","單檔匯出同時更新 daily-english.html 與 GitHub 專案 index.html"]},{"version":"1.0.13","updatedAt":"2026-12-05T03:47:03.954Z","changes":["修正情境單字說明提前透露下一階段內容","聽力英文拼字改顯示於原答案字卡","全螢幕聽力與填充題的下一題按鈕固定在底部"]},{"version":"1.0.12","updatedAt":"2026-12-05T03:29:14.452Z","changes":["完成連續朗讀佇列測試，修正由閱讀切換至方塊模式後的語音播放"]},{"version":"1.0.11","updatedAt":"2026-12-05T03:27:14.553Z","changes":["填充題答對後以 0.75 倍速朗讀整句，並以詞性標籤與顏色標註每個英文單字","聽力答對後以大字顯示英文拼字；方塊拼對後朗讀該英文單字","閱讀每完成一句即慢速朗讀，並在右側顯示對應繁體中文翻譯","左側功能清單與上方模式頁籤加入 hover、邊線及位移效果"]},{"version":"1.0.10","updatedAt":"2026-12-05T03:13:51.889Z","changes":["情境、聽力、填充題改為固定出題順序，閱讀改為依篇章切換","新增題目與單元已完成標記、完成清單及閱讀篇章完成狀態；保留瀏覽器歷史紀錄"]},{"version":"1.0.9","updatedAt":"2026-12-05T01:34:05.706Z","changes":["情境、聽力、填充答對及閱讀打字完成時加入短暫噴彩帶動畫，支援全螢幕"]},{"version":"1.0.8","updatedAt":"2026-12-05T01:32:31.443Z","changes":["答對後直接在原答題位置顯示詞性、中文解釋與文法提示，移除下方重複說明區"]},{"version":"1.0.7","updatedAt":"2026-12-05T01:31:10.692Z","changes":["放大文法說明與單字中文解釋，依詞性使用不同配色並補齊詞性標示","一般與全螢幕畫面共用整站 A－／A＋字級控制，記憶瀏覽器偏好"]},{"version":"1.0.6","updatedAt":"2026-12-05T01:24:46.321Z","changes":["全螢幕隱藏重複統計區與多餘控制列，重要數據集中在頂端精簡列"]},{"version":"1.0.5","updatedAt":"2026-12-05T01:24:05.729Z","changes":["情境練習移除題目圖片，集中顯示中文題目與英文輸入格","全螢幕文字加大，加入可記憶的 A－／A＋字級調整","全螢幕摘要濃縮為精簡資訊列，減少上方占用空間"]},{"version":"1.0.4","updatedAt":"2026-12-05T01:19:23.970Z","changes":["移除情境練習答對後的「點單字可以看解釋」提示文字"]},{"version":"1.0.3","updatedAt":"2026-12-05T01:18:31.618Z","changes":["方塊答對時新增爆破碎片、光圈與喵！+1 浮字，支援全螢幕及減少動態效果偏好"]},{"version":"1.0.2","updatedAt":"2026-12-05T01:17:28.014Z","changes":["五種練習模式加入全螢幕、放大題目及 Esc 退出，隱藏上方與左右非必要資訊","改善英文朗讀結束後的鍵盤音效恢復"]},{"version":"1.0.1","updatedAt":"2026-12-05T01:14:24.861Z","changes":["情境練習加入逐字鍵盤敲擊音，並調整敲擊音的音量與音色"]},{"version":"1.0.0","updatedAt":"2026-12-05T01:13:44.614Z","changes":["加入五種分級練習、0.75 倍題目朗讀與置頂摘要","加入貓咪風格音效、音量與靜音控制","左下角顯示版本、台灣異動時間與更新紀錄"]}]};
 
 // Original synthesized effects: no downloads, accounts or external audio requests.
 const SFX=(()=>{
